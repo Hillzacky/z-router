@@ -1,5 +1,4 @@
 name: Build ARM64
-
 on:
   workflow_dispatch:
 
@@ -9,10 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build release binary
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libssl-dev
+      - name: Build release
         run: cargo build --release
-      - name: Upload binary
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: z-router-aarch64
+          name: z-router-arm64
           path: target/release/z-router
